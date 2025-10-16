@@ -1,4 +1,4 @@
-# 📱 Campus Lost & Found Portal
+# 📱 UNI LOST & FOUND PORTAL
 
 A full-stack web application that helps students report lost and found items on campus, with automatic matching and notifications to reunite belongings with their owners.
 
@@ -268,14 +268,6 @@ export SECRET_KEY=production-secret-key
 - `GET /search` - Search items
 - `GET /about` - About page
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/new-feature`)
-3. Commit your changes (`git commit -am 'Add new feature'`)
-4. Push to the branch (`git push origin feature/new-feature`)
-5. Create a Pull Request
-
 ## 📝 Sample Data
 
 The application includes sample data creation:
@@ -311,9 +303,7 @@ flask init-db --drop-first  # Reset database
 - Optimize image sizes
 - Consider caching for frequent queries
 
-## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🙋‍♂️ Support
 
@@ -335,5 +325,3 @@ For support and questions:
 - API for third-party integrations
 
 ---
-
-**Built with ❤️ for campus communities everywhere!**
