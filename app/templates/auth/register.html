@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="max-width: 400px; margin: 2rem auto;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title text-center">Create Account</h1>
+                <p class="text-center" style="margin: 0; color: #64748b;">
+                    Join the Campus Lost &amp; Found community
+                </p>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="form-group">
+                        {{ form.name.label(class="form-label") }}
+                        {{ form.name(class="form-control") }}
+                        {% for error in form.name.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.email.label(class="form-label") }}
+                        {{ form.email(class="form-control") }}
+                        {% for error in form.email.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Use your university email address for account verification.
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.password.label(class="form-label") }}
+                        {{ form.password(class="form-control") }}
+                        {% for error in form.password.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Password must be at least 6 characters long.
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.password2.label(class="form-label") }}
+                        {{ form.password2(class="form-control") }}
+                        {% for error in form.password2.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary w-100") }}
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <p style="margin: 0;">
+                    Already have an account? 
+                    <a href="{{ url_for('auth.login') }}">Sign in here</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Terms and Privacy -->
+        <div class="text-center" style="margin-top: 1rem; font-size: 0.875rem; color: #64748b;">
+            <p>
+                By creating an account, you agree to help maintain a safe and supportive 
+                campus community. Please ensure all reports are accurate and honest.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

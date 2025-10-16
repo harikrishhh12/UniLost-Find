@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h1>Browse Lost & Found Items</h1>
+        <p style="color: #64748b;">
+            Search through all reported lost and found items to help reunite belongings with their owners.
+        </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div style="max-width: 500px; margin: 0 auto 2rem auto;">
+        <form method="GET" action="{{ url_for('main.browse') }}" id="search-form">
+            <div class="d-flex" style="gap: 0.5rem;">
+                <input type="text" name="search" class="form-control" 
+                       placeholder="Search by item name, description, or location..."
+                       value="{{ search }}">
+                <input type="hidden" name="type" value="{{ item_type }}">
+                <button type="submit" class="btn btn-primary">🔍 Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="nav-pills" style="justify-content: center;">
+        <a href="{{ url_for('main.browse', type='all', search=search) }}" 
+           class="nav-pill {{ 'active' if item_type == 'all' else '' }}">
+            All Items
+        </a>
+        <a href="{{ url_for('main.browse', type='lost', search=search) }}" 
+           class="nav-pill {{ 'active' if item_type == 'lost' else '' }}">
+            Lost Items
+        </a>
+        <a href="{{ url_for('main.browse', type='found', search=search) }}" 
+           class="nav-pill {{ 'active' if item_type == 'found' else '' }}">
+            Found Items
+        </a>
+    </div>
+
+    <!-- Results -->
+    {% if items %}
+        {% if search %}
+            <p style="color: #64748b; margin-bottom: 2rem;">
+                Showing results for "<strong>{{ search }}</strong>" 
+                ({{ items.total if hasattr(items, 'total') else items.items|length }} items found)
+            </p>
+        {% endif %}
+
+        <!-- Items Grid -->
+        <div class="grid grid-3">
+            {% if items.item_type == 'all' %}
+                {% for item_type_name, item in items.items %}
+                    <div class="item-card">
+                        {% if item.image_filename %}
+                            <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" 
+                                 alt="{{ item.name }}" class="item-image">
+                        {% else %}
+                            <div class="item-image" style="background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                                {{ '📱' if item_type_name == 'lost' else '✨' }} No Image
+                            </div>
+                        {% endif %}
+                        <div class="item-content">
+                            <span class="item-badge badge-{{ item_type_name }}">{{ item_type_name.title() }}</span>
+                            <h3 class="item-title">{{ item.name }}</h3>
+                            <p class="item-description">{{ item.description }}</p>
+                            <div class="item-meta">
+                                📍 {{ item.location }}<br>
+                                📅 {{ item.date_lost.strftime('%B %d, %Y') if item_type_name == 'lost' else item.date_found.strftime('%B %d, %Y') }}
+                            </div>
+                            <a href="{{ url_for('items.view_lost_item' if item_type_name == 'lost' else 'items.view_found_item', item_id=item.id) }}" 
+                               class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                {% for item in items.items %}
+                    <div class="item-card">
+                        {% if item.image_filename %}
+                            <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" 
+                                 alt="{{ item.name }}" class="item-image">
+                        {% else %}
+                            <div class="item-image" style="background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                                {{ '📱' if items.item_type == 'lost' else '✨' }} No Image
+                            </div>
+                        {% endif %}
+                        <div class="item-content">
+                            <span class="item-badge badge-{{ items.item_type }}">{{ items.item_type.title() }}</span>
+                            <h3 class="item-title">{{ item.name }}</h3>
+                            <p class="item-description">{{ item.description }}</p>
+                            <div class="item-meta">
+                                📍 {{ item.location }}<br>
+                                📅 {{ item.date_lost.strftime('%B %d, %Y') if items.item_type == 'lost' else item.date_found.strftime('%B %d, %Y') }}
+                            </div>
+                            <a href="{{ url_for('items.view_lost_item' if items.item_type == 'lost' else 'items.view_found_item', item_id=item.id) }}" 
+                               class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Pagination -->
+        {% if items.pages > 1 %}
+            <div class="text-center" style="margin-top: 3rem;">
+                <div style="display: inline-flex; gap: 0.5rem; align-items: center;">
+                    {% if items.has_prev %}
+                        <a href="{{ url_for('main.browse', page=items.prev_num, type=item_type, search=search) }}" 
+                           class="btn btn-secondary btn-sm">← Previous</a>
+                    {% endif %}
+                    
+                    {% for page_num in items.iter_pages() %}
+                        {% if page_num %}
+                            {% if page_num != items.page %}
+                                <a href="{{ url_for('main.browse', page=page_num, type=item_type, search=search) }}" 
+                                   class="btn btn-secondary btn-sm">{{ page_num }}</a>
+                            {% else %}
+                                <span class="btn btn-primary btn-sm">{{ page_num }}</span>
+                            {% endif %}
+                        {% else %}
+                            <span>…</span>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if items.has_next %}
+                        <a href="{{ url_for('main.browse', page=items.next_num, type=item_type, search=search) }}" 
+                           class="btn btn-secondary btn-sm">Next →</a>
+                    {% endif %}
+                </div>
+                <p style="margin-top: 1rem; color: #64748b; font-size: 0.875rem;">
+                    Page {{ items.page }} of {{ items.pages }}
+                </p>
+            </div>
+        {% endif %}
+
+    {% else %}
+        <!-- No Results -->
+        <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            {% if search %}
+                <h3>No items found for "{{ search }}"</h3>
+                <p>Try different keywords or check your spelling.</p>
+                <a href="{{ url_for('main.browse', type=item_type) }}" class="btn btn-secondary">Clear Search</a>
+            {% else %}
+                <h3>No {{ item_type if item_type != 'all' else '' }} items found</h3>
+                <p>Be the first to help our campus community!</p>
+                <div style="margin-top: 1rem;">
+                    <a href="{{ url_for('items.report_lost') }}" class="btn btn-primary">Report Lost Item</a>
+                    <a href="{{ url_for('items.report_found') }}" class="btn btn-success">Report Found Item</a>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <!-- Call to Action -->
+    {% if current_user.is_authenticated %}
+        <div class="text-center" style="margin-top: 4rem; padding: 2rem; background-color: #f8fafc; border-radius: 0.5rem;">
+            <h3>Help Build Our Community</h3>
+            <p style="color: #64748b; margin-bottom: 2rem;">
+                Missing something? Found an item? Report it to help fellow students!
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('items.report_lost') }}" class="btn btn-primary">📱 Report Lost Item</a>
+                <a href="{{ url_for('items.report_found') }}" class="btn btn-success">✨ Report Found Item</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center" style="margin-top: 4rem; padding: 2rem; background-color: #f8fafc; border-radius: 0.5rem;">
+            <h3>Join Our Campus Community</h3>
+            <p style="color: #64748b; margin-bottom: 2rem;">
+                Create an account to report lost items, help others, and get notified of matches!
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Create Account</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Sign In</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

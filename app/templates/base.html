@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if title %}{{ title }} - {% endif %}Campus Lost &amp; Found Portal</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
+    
+    <!-- Meta Description -->
+    <meta name="description" content="Campus Lost &amp; Found Portal - Help students find their lost items and return found items to their owners.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="{{ url_for('main.index') }}" class="logo">
+                📱 Campus Lost &amp; Found
+            </a>
+            <nav>
+                <ul>
+                    {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('items.report_lost') }}">Report Lost</a></li>
+                        <li><a href="{{ url_for('items.report_found') }}">Report Found</a></li>
+                        <li><a href="{{ url_for('main.browse') }}">Browse Items</a></li>
+                        <li><a href="{{ url_for('auth.logout') }}">Logout ({{ current_user.name }})</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('main.index') }}">Home</a></li>
+                        <li><a href="{{ url_for('main.browse') }}">Browse Items</a></li>
+                        <li><a href="{{ url_for('main.about') }}">About</a></li>
+                        <li><a href="{{ url_for('auth.login') }}">Sign In</a></li>
+                        <li><a href="{{ url_for('auth.register') }}">Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="alerts">
+                <div class="container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Campus Lost &amp; Found Portal. Built with ❤️ for our campus community.</p>
+            <p>
+                <a href="{{ url_for('main.about') }}" style="color: rgba(255, 255, 255, 0.8);">About</a> |
+                <a href="{{ url_for('main.contact') }}" style="color: rgba(255, 255, 255, 0.8);">Contact</a> |
+                <a href="{{ url_for('main.help') }}" style="color: rgba(255, 255, 255, 0.8);">Help</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

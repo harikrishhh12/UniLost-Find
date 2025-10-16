@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1>📱 Report Lost Item</h1>
+            <p style="color: #64748b;">
+                Help us help you find your lost item by providing detailed information.
+                The more details you provide, the better we can match it with found items.
+            </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Item Details</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Item Name -->
+                    <div class="form-group">
+                        {{ form.name.label(class="form-label") }}
+                        {{ form.name(class="form-control", required=true) }}
+                        {% for error in form.name.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Be specific: "iPhone 13 Pro" instead of just "phone"
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", required=true) }}
+                        {% for error in form.description.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Include details like color, brand, size, distinctive features, contents, etc.
+                        </div>
+                    </div>
+                    
+                    <!-- Date Lost -->
+                    <div class="form-group">
+                        {{ form.date_lost.label(class="form-label") }}
+                        {{ form.date_lost(class="form-control", required=true) }}
+                        {% for error in form.date_lost.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            When did you last have the item?
+                        </div>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="form-group">
+                        {{ form.location.label(class="form-label") }}
+                        {{ form.location(class="form-control", required=true) }}
+                        {% for error in form.location.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Be as specific as possible: "Library 2nd Floor Study Area" instead of just "Library"
+                        </div>
+                    </div>
+                    
+                    <!-- Image Upload -->
+                    <div class="form-group">
+                        {{ form.image.label(class="form-label") }}
+                        {{ form.image(class="form-control") }}
+                        {% for error in form.image.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Upload a photo of the item if you have one. This greatly helps with identification.
+                            (Max 16MB, formats: JPG, PNG, GIF)
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary w-100") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tips Card -->
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-header">
+                <h3 class="card-title">💡 Tips for Better Matches</h3>
+            </div>
+            <div class="card-body">
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li><strong>Be Specific:</strong> Include brand names, model numbers, and unique features</li>
+                    <li><strong>Describe Condition:</strong> Mention any scratches, wear, or distinctive marks</li>
+                    <li><strong>Include Contents:</strong> What was inside bags, wallets, or cases?</li>
+                    <li><strong>Accurate Location:</strong> The more precise, the better for matching</li>
+                    <li><strong>Recent Photo:</strong> A clear image significantly improves matching accuracy</li>
+                    <li><strong>Check Back:</strong> New found items are reported daily - check your dashboard regularly</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cancel Link -->
+        <div class="text-center" style="margin-top: 2rem;">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Cancel & Return to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

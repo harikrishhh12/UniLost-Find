@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1>✨ Report Found Item</h1>
+            <p style="color: #64748b;">
+                Thank you for helping a fellow student! Provide detailed information about the found item
+                so we can match it with someone who may have lost it.
+            </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Found Item Details</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Item Name -->
+                    <div class="form-group">
+                        {{ form.name.label(class="form-label") }}
+                        {{ form.name(class="form-control", required=true) }}
+                        {% for error in form.name.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            What type of item did you find? Be as specific as possible.
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", required=true) }}
+                        {% for error in form.description.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Describe the item in detail: color, brand, condition, any distinctive features, etc.
+                        </div>
+                    </div>
+                    
+                    <!-- Date Found -->
+                    <div class="form-group">
+                        {{ form.date_found.label(class="form-label") }}
+                        {{ form.date_found(class="form-control", required=true) }}
+                        {% for error in form.date_found.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            When did you find this item?
+                        </div>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="form-group">
+                        {{ form.location.label(class="form-label") }}
+                        {{ form.location(class="form-control", required=true) }}
+                        {% for error in form.location.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            Where is the item currently located? (e.g., "Student Services Office", "Library Lost & Found")
+                        </div>
+                    </div>
+                    
+                    <!-- Image Upload -->
+                    <div class="form-group">
+                        {{ form.image.label(class="form-label") }}
+                        {{ form.image(class="form-control") }}
+                        {% for error in form.image.errors %}
+                            <div class="form-text" style="color: #dc2626;">{{ error }}</div>
+                        {% endfor %}
+                        <div class="form-text">
+                            A photo of the found item helps owners identify their belongings.
+                            (Max 16MB, formats: JPG, PNG, GIF)
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-success w-100") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Safety Guidelines -->
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-header">
+                <h3 class="card-title">🛡️ Safety Guidelines</h3>
+            </div>
+            <div class="card-body">
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li><strong>Personal Information:</strong> Don't access or share personal data found on devices</li>
+                    <li><strong>Secure Storage:</strong> Keep valuable items in a safe, secure location</li>
+                    <li><strong>Campus Security:</strong> Consider turning in valuable items to campus security or lost & found</li>
+                    <li><strong>Verification:</strong> When someone claims an item, ask them to describe specific details</li>
+                    <li><strong>Meet Safely:</strong> Arrange returns in public, well-lit campus locations</li>
+                    <li><strong>Time Limit:</strong> If no one claims the item after 30 days, consider campus policy</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- What Happens Next -->
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-header">
+                <h3 class="card-title">🔄 What Happens Next?</h3>
+            </div>
+            <div class="card-body">
+                <ol style="margin: 0; padding-left: 1.5rem;">
+                    <li>We'll automatically search for matching lost item reports</li>
+                    <li>Both you and potential owners will be notified of matches</li>
+                    <li>You can review matches in your dashboard and confirm if they seem correct</li>
+                    <li>Once confirmed, you'll get contact information to coordinate the return</li>
+                    <li>Update the item status when successfully returned to show it's been resolved</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Cancel Link -->
+        <div class="text-center" style="margin-top: 2rem;">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Cancel & Return to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

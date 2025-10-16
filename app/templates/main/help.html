@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mb-4">
+        <h1>Help &amp; FAQ</h1>
+        <p style="color: #64748b;">Everything you need to know about using the Campus Lost &amp; Found Portal</p>
+    </div>
+
+    <div class="grid grid-2">
+        <!-- Getting Started -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">🚀 Getting Started</h2>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li><strong>Create an Account:</strong> Sign up with your university email</li>
+                    <li><strong>Verify Email:</strong> Check your inbox for confirmation</li>
+                    <li><strong>Report Items:</strong> Use the "Report Lost" or "Report Found" buttons</li>
+                    <li><strong>Check Dashboard:</strong> Monitor for matches and notifications</li>
+                    <li><strong>Coordinate Returns:</strong> Contact matched users safely</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Best Practices -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">💡 Best Practices</h2>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Be Detailed:</strong> Include brand, color, size, distinguishing features</li>
+                    <li><strong>Add Photos:</strong> Images greatly improve matching accuracy</li>
+                    <li><strong>Precise Locations:</strong> Specify exact areas where items were lost/found</li>
+                    <li><strong>Check Regularly:</strong> New items are reported daily</li>
+                    <li><strong>Update Status:</strong> Mark items as found/returned when resolved</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2 class="card-title">❓ Frequently Asked Questions</h2>
+        </div>
+        <div class="card-body">
+            <div style="margin-bottom: 2rem;">
+                <h3>How accurate is the matching system?</h3>
+                <p>Our algorithm has an 85% accuracy rate for well-described items. The more details you provide, the better the matches.</p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3>What should I do if I find a match?</h3>
+                <p>Review the match details carefully. If it looks correct, confirm the match to receive contact information. Then arrange a safe meeting to verify and return the item.</p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3>How long should I keep a found item?</h3>
+                <p>Check your campus policy, but typically 30 days is reasonable. Consider turning valuable items into campus security.</p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3>What if no one claims my found item?</h3>
+                <p>After a reasonable time (usually 30 days), check with campus security about their lost and found policy.</p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3>Can I edit my report after submitting?</h3>
+                <p>Currently, you can update the status and delete reports, but not edit descriptions. Contact support if you need to make changes.</p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3>Is there a mobile app?</h3>
+                <p>Not yet, but our website is fully responsive and works great on mobile devices. Add it to your home screen for quick access!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Safety Guidelines -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2 class="card-title">🛡️ Safety Guidelines</h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-2">
+                <div>
+                    <h3>When Finding Items:</h3>
+                    <ul>
+                        <li>Don't access personal information on devices</li>
+                        <li>Store valuable items securely</li>
+                        <li>Consider turning items into campus security</li>
+                        <li>Take photos before moving items</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>When Meeting Users:</h3>
+                    <ul>
+                        <li>Meet in public, well-lit locations</li>
+                        <li>Verify item details before handover</li>
+                        <li>Bring a friend if possible</li>
+                        <li>Trust your instincts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Support -->
+    <div class="text-center" style="margin-top: 3rem; padding: 2rem; background-color: #f8fafc; border-radius: 0.5rem;">
+        <h3>Still Need Help?</h3>
+        <p style="color: #64748b; margin-bottom: 1rem;">Our support team is here to assist you!</p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Contact Support</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="text-center mb-4">
+        <h1>About Campus Lost &amp; Found Portal</h1>
+        <p style="color: #64748b; font-size: 1.125rem; max-width: 600px; margin: 0 auto;">
+            A community-driven platform that helps students reconnect with their lost belongings
+            using smart matching technology and the power of campus collaboration.
+        </p>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 3rem;">
+        <!-- Mission -->
+        <div class="card">
+            <div class="card-body">
+                <h2>🎯 Our Mission</h2>
+                <p>
+                    We believe that losing personal belongings shouldn't be a permanent setback for students.
+                    Our platform leverages technology and community spirit to create an efficient, 
+                    user-friendly system that maximizes the chances of reuniting students with their lost items.
+                </p>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="card">
+            <div class="card-body">
+                <h2>🔧 How It Works</h2>
+                <ol>
+                    <li><strong>Report:</strong> Students report lost or found items with detailed descriptions</li>
+                    <li><strong>Match:</strong> Our algorithm automatically identifies potential matches</li>
+                    <li><strong>Notify:</strong> Both parties receive notifications about possible matches</li>
+                    <li><strong>Connect:</strong> Users can review and confirm matches to coordinate returns</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2 class="card-title">✨ Key Features</h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-3">
+                <div class="text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+                    <h3>Smart Matching</h3>
+                    <p>Advanced text analysis automatically finds potential matches between lost and found items based on descriptions, locations, and timing.</p>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+                    <h3>User-Friendly Interface</h3>
+                    <p>Clean, responsive design that works perfectly on phones, tablets, and desktops. Easy to use for everyone in the campus community.</p>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔔</div>
+                    <h3>Instant Notifications</h3>
+                    <p>Get notified immediately when potential matches are found. Check your dashboard regularly for new matches and updates.</p>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📸</div>
+                    <h3>Image Support</h3>
+                    <p>Upload photos of lost or found items to help with identification. Visual confirmation greatly improves match accuracy.</p>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+                    <h3>Privacy Protection</h3>
+                    <p>Your personal information is protected. Contact details are only shared when you confirm a match and choose to connect.</p>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏫</div>
+                    <h3>Campus Community</h3>
+                    <p>Built specifically for campus environments where students help students. Foster a supportive community culture.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2 class="card-title">🛠️ Technology Stack</h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-2">
+                <div>
+                    <h3>Backend</h3>
+                    <ul>
+                        <li><strong>Flask:</strong> Lightweight Python web framework</li>
+                        <li><strong>SQLAlchemy:</strong> Database ORM for data management</li>
+                        <li><strong>Flask-Login:</strong> User authentication and session management</li>
+                        <li><strong>Flask-WTF:</strong> Form handling and validation</li>
+                        <li><strong>PostgreSQL/SQLite:</strong> Reliable database storage</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li><strong>HTML5 & CSS3:</strong> Modern web standards</li>
+                        <li><strong>JavaScript:</strong> Interactive user experience</li>
+                        <li><strong>Responsive Design:</strong> Mobile-first approach</li>
+                        <li><strong>Progressive Enhancement:</strong> Works without JavaScript</li>
+                        <li><strong>Accessibility:</strong> WCAG compliance considerations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matching Algorithm -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2 class="card-title">🧠 Smart Matching Algorithm</h2>
+        </div>
+        <div class="card-body">
+            <p>Our matching system uses several techniques to find potential connections:</p>
+            
+            <div class="grid grid-2">
+                <div>
+                    <h3>Text Analysis</h3>
+                    <ul>
+                        <li>Fuzzy string matching for similar item names</li>
+                        <li>Keyword extraction from descriptions</li>
+                        <li>Similarity scoring based on common words</li>
+                        <li>Location proximity matching</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Confidence Scoring</h3>
+                    <ul>
+                        <li>Weighted combination of name and description similarities</li>
+                        <li>Higher scores for more specific matches</li>
+                        <li>Threshold filtering to reduce false positives</li>
+                        <li>Continuous improvement based on user feedback</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campus Impact -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2 class="card-title">📊 Campus Impact</h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-4">
+                <div class="text-center">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Match Accuracy Rate</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number">24hr</div>
+                    <div class="stat-label">Average Response Time</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Items Reunited</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">User Satisfaction</div>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; text-align: center; color: #64748b;">
+                *Statistics are representative examples for demonstration purposes
+            </p>
+        </div>
+    </div>
+
+    <!-- Get Involved -->
+    <div class="hero" style="margin-top: 4rem; padding: 3rem 0;">
+        <div class="container text-center">
+            <h2>Ready to Help Your Campus Community?</h2>
+            <p>Join thousands of students who are making campus life better for everyone.</p>
+            <div class="btn-group">
+                {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Get Started Today</a>
+                    <a href="{{ url_for('main.browse') }}" class="btn btn-secondary">Browse Items</a>
+                {% else %}
+                    <a href="{{ url_for('items.report_lost') }}" class="btn btn-outline">Report Lost Item</a>
+                    <a href="{{ url_for('items.report_found') }}" class="btn btn-secondary">Report Found Item</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

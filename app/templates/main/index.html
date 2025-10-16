@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Campus Lost &amp; Found Portal</h1>
+        <p>Helping students reconnect with their lost belongings</p>
+        <div class="btn-group">
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Get Started</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Sign In</a>
+            {% else %}
+                <a href="{{ url_for('items.report_lost') }}" class="btn btn-outline">Report Lost Item</a>
+                <a href="{{ url_for('items.report_found') }}" class="btn btn-secondary">Report Found Item</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+{% if stats %}
+<section class="stats">
+    <div class="container">
+        <div class="grid grid-4">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_lost }}</div>
+                <div class="stat-label">Lost Items</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_found }}</div>
+                <div class="stat-label">Found Items</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_matches }}</div>
+                <div class="stat-label">Successful Matches</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_users }}</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Recent Items Section -->
+<section class="container">
+    <div class="grid grid-2" style="margin-top: 3rem;">
+        <!-- Recent Lost Items -->
+        <div>
+            <h2>Recently Lost Items</h2>
+            {% if recent_lost %}
+                <div class="grid">
+                    {% for item in recent_lost %}
+                        <div class="item-card">
+                            {% if item.image_filename %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" 
+                                     alt="{{ item.name }}" class="item-image">
+                            {% else %}
+                                <div class="item-image" style="background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                                    📱 No Image
+                                </div>
+                            {% endif %}
+                            <div class="item-content">
+                                <span class="item-badge badge-lost">Lost</span>
+                                <h3 class="item-title">{{ item.name }}</h3>
+                                <p class="item-description">{{ item.description }}</p>
+                                <div class="item-meta">
+                                    📍 {{ item.location }}<br>
+                                    📅 {{ item.date_lost.strftime('%B %d, %Y at %I:%M %p') }}
+                                </div>
+                                <a href="{{ url_for('items.view_lost_item', item_id=item.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">🔍</div>
+                    <p>No lost items reported recently.</p>
+                </div>
+            {% endif %}
+            
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="{{ url_for('main.browse', type='lost') }}" class="btn btn-secondary">View All Lost Items</a>
+            </div>
+        </div>
+
+        <!-- Recent Found Items -->
+        <div>
+            <h2>Recently Found Items</h2>
+            {% if recent_found %}
+                <div class="grid">
+                    {% for item in recent_found %}
+                        <div class="item-card">
+                            {% if item.image_filename %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" 
+                                     alt="{{ item.name }}" class="item-image">
+                            {% else %}
+                                <div class="item-image" style="background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #64748b;">
+                                    📱 No Image
+                                </div>
+                            {% endif %}
+                            <div class="item-content">
+                                <span class="item-badge badge-found">Found</span>
+                                <h3 class="item-title">{{ item.name }}</h3>
+                                <p class="item-description">{{ item.description }}</p>
+                                <div class="item-meta">
+                                    📍 {{ item.location }}<br>
+                                    📅 {{ item.date_found.strftime('%B %d, %Y at %I:%M %p') }}
+                                </div>
+                                <a href="{{ url_for('items.view_found_item', item_id=item.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">✨</div>
+                    <p>No found items reported recently.</p>
+                </div>
+            {% endif %}
+            
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="{{ url_for('main.browse', type='found') }}" class="btn btn-secondary">View All Found Items</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+{% if not current_user.is_authenticated %}
+<section class="hero" style="margin-top: 4rem; padding: 3rem 0;">
+    <div class="container">
+        <h2>Join Our Campus Community</h2>
+        <p>Create an account to report lost items, help others find their belongings, and get notified of potential matches.</p>
+        <div class="btn-group">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Create Account</a>
+            <a href="{{ url_for('main.about') }}" class="btn btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
